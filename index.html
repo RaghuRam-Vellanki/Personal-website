@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raghuram Vellanki — Product Manager</title>
+<meta name="description" content="Raghuram Vellanki — Product Manager building 0-to-1 AI-augmented products. Auzmor · CoaxCraft · Krishi Raksha." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
+      },
+      colors: {
+        ink: {
+          bg: '#0A0A0A',
+          surface: '#121212',
+          elevated: '#1A1A1A',
+          floating: '#232323',
+          hairline: 'rgba(255,255,255,0.08)',
+          hairline2: 'rgba(255,255,255,0.14)',
+          text: '#FAFAFA',
+          dim: '#8B8B8B',
+          ghost: '#525252',
+        },
+        signal: {
+          DEFAULT: '#FF3D00',
+          soft: '#FF6B3D',
+          glow: 'rgba(255,61,0,0.18)',
+        },
+        paper: '#F4EFE5',
+      },
+      letterSpacing: {
+        display: '-0.035em',
+        tighter2: '-0.02em',
+        label: '0.18em',
+        mono: '0.05em',
+      },
+    },
+  },
+};
+</script>
+<style>
+  :root { color-scheme: dark; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #0A0A0A;
+    color: #FAFAFA;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-feature-settings: 'ss01','cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
+  }
+  .grain::before {
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; mix-blend-mode:overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .noise-light::before {
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.12; mix-blend-mode:multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .hero-glow {
+    background:
+      radial-gradient(60% 50% at 18% 30%, rgba(255,61,0,0.16), transparent 60%),
+      radial-gradient(50% 40% at 82% 12%, rgba(120,140,255,0.10), transparent 70%),
+      radial-gradient(40% 40% at 50% 90%, rgba(255,61,0,0.08), transparent 65%),
+      transparent;
+  }
+  /* Falling-particle canvas background */
+  #fx-falling {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none;
+    z-index: 0; filter: blur(0.5px);
+  }
+  body > * { position: relative; z-index: 1; }
+  #fx-falling { z-index: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    #fx-falling { display: none; }
+  }
+  .label {
+    font-family:'Space Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color:#8B8B8B;
+  }
+  .label-signal {
+    font-family:'Space Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color:#FF6B3D;
+  }
+  .display-xl { font-size: clamp(3.4rem, 8.5vw, 8rem); line-height: 0.92; letter-spacing: -0.045em; font-weight: 500; }
+  .display-lg { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 0.98; letter-spacing: -0.035em; font-weight: 500; }
+  .display-md { font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.05; letter-spacing: -0.025em; font-weight: 500; }
+  .body-rich { line-height: 1.65; letter-spacing: -0.005em; color:#CFCFCF; }
+  .btn {
+    display:inline-flex; align-items:center; gap:10px; padding: 14px 22px; border-radius: 4px;
+    font-family:'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    transition: transform 220ms cubic-bezier(.2,.8,.2,1), opacity 220ms ease, background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+    will-change: transform;
+  }
+  .btn:focus-visible { outline: 2px solid #FF3D00; outline-offset: 3px; }
+  .btn:active { transform: translateY(1px) scale(0.99); }
+  .btn-primary { background:#FF3D00; color:#0A0A0A; border: 1px solid #FF3D00; }
+  .btn-primary:hover { background:#FF5A1F; border-color:#FF5A1F; }
+  .btn-ghost { background: transparent; color:#FAFAFA; border:1px solid rgba(255,255,255,0.22); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.45); }
+  .chip {
+    display:inline-flex; align-items:center; gap:6px; padding: 6px 10px; border-radius: 999px;
+    border:1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.03);
+    font-family:'Space Mono', monospace; font-size:11px; letter-spacing: 0.12em; text-transform: uppercase; color:#C9C9C9;
+  }
+  .tag { font-family:'Space Mono', monospace; font-size:11px; letter-spacing: 0.18em; text-transform: uppercase; color:#8B8B8B; }
+  .card {
+    background: #121212; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.04) inset,
+      0 20px 40px -20px rgba(255,61,0,0.08),
+      0 30px 60px -30px rgba(0,0,0,0.5);
+    transition: transform 260ms cubic-bezier(.2,.8,.2,1), border-color 260ms ease, box-shadow 260ms ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.14);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.06) inset,
+      0 28px 60px -20px rgba(255,61,0,0.14),
+      0 40px 80px -30px rgba(0,0,0,0.65);
+  }
+  .card-subtle { background: #111111; border:1px solid rgba(255,255,255,0.06); border-radius: 12px; }
+  .hair { border-color: rgba(255,255,255,0.08); }
+  .dot::before {
+    content:""; display:inline-block; width:6px; height:6px; border-radius:999px; background:#FF3D00; margin-right:10px; vertical-align: 1px;
+    box-shadow: 0 0 12px rgba(255,61,0,0.55);
+  }
+  .mono-num { font-family:'Space Mono', monospace; letter-spacing: -0.02em; }
+
+  /* Case study visual blocks */
+  .cs-visual { position:relative; overflow:hidden; border-radius: 14px; }
+  .cs-visual .watermark {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color: rgba(255,255,255,0.18); font-weight:500; letter-spacing:-0.035em;
+    font-size: clamp(2rem, 4vw, 3.6rem); text-align:center; padding: 0 1rem;
+  }
+  .cs-visual .under {
+    position:absolute; left:0; right:0; bottom:22%; height:1px; background: rgba(255,255,255,0.35); width:38%; margin:0 auto;
+  }
+  .cs-jupiter { background: radial-gradient(120% 120% at 10% 0%, #8B5BFF 0%, #4E1FCF 50%, #2C0F7A 100%); }
+  .cs-healthians { background: radial-gradient(120% 120% at 90% 0%, #2FD3C2 0%, #0D8C88 55%, #0A4B4F 100%); }
+  .cs-testbook { background: radial-gradient(120% 120% at 10% 0%, #FF8A3D 0%, #E8491B 55%, #A21B0A 100%); }
+  .cs-reddy { background: radial-gradient(120% 120% at 10% 100%, #FF4D7A 0%, #C31A48 55%, #6A0F2A 100%); }
+  .cs-oyo { background: radial-gradient(120% 120% at 10% 0%, #9A6BFF 0%, #5A22D8 55%, #2B0E7A 100%); }
+  .cs-krishi { background: radial-gradient(120% 120% at 90% 100%, #3CD07A 0%, #138C4A 55%, #0A4A28 100%); }
+
+  .metric {
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.025);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .nav-link { position:relative; padding: 6px 0; color:#C9C9C9; transition: color 220ms ease; }
+  .nav-link:hover { color:#FAFAFA; }
+  .nav-link::after {
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px; background:#FF3D00; transform: scaleX(0); transform-origin: left; transition: transform 260ms cubic-bezier(.2,.8,.2,1);
+  }
+  .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+  .nav-link:focus-visible { outline: none; }
+
+  .marquee-track { animation: marquee 40s linear infinite; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+  .pill-link {
+    display:inline-flex; align-items:center; gap:8px; padding: 10px 14px; border-radius: 999px;
+    border:1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.02);
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing: 0.1em;
+    color:#FAFAFA;
+    transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
+  }
+  .pill-link:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.28); }
+  .pill-link:active { transform: translateY(1px); }
+
+  .dashed { background-image: linear-gradient(to right, rgba(255,255,255,0.18) 50%, transparent 50%); background-size: 8px 1px; background-repeat: repeat-x; background-position: 0 50%; height:1px; }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display:none; }
+</style>
+</head>
+<body class="min-h-screen antialiased">
+
+<canvas id="fx-falling" aria-hidden="true"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('fx-falling');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  let W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let particles = [];
+  let running = true;
+
+  const COLOR = { r: 255, g: 61, b: 0 };
+  const PAPER = { r: 244, g: 239, b: 229 };
+  const DENSITY = 0.00018;
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    spawn();
+  }
+
+  function spawn() {
+    const count = Math.max(60, Math.floor(W * H * DENSITY));
+    particles = new Array(count).fill(0).map(() => make(true));
+  }
+
+  function make(initial) {
+    const warm = Math.random() > 0.72;
+    return {
+      x: Math.random() * W,
+      y: initial ? Math.random() * H : -10,
+      r: Math.random() * 1.6 + 0.4,
+      vy: 0.15 + Math.random() * 0.55,
+      vx: (Math.random() - 0.5) * 0.12,
+      a: 0.12 + Math.random() * 0.55,
+      warm,
+      tw: Math.random() * Math.PI * 2,
+      tws: 0.01 + Math.random() * 0.025,
+    };
+  }
+
+  function tick() {
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.y += p.vy;
+      p.x += p.vx;
+      p.tw += p.tws;
+      const alpha = p.a * (0.55 + 0.45 * Math.sin(p.tw));
+      const c = p.warm ? COLOR : PAPER;
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + alpha.toFixed(3) + ')';
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (p.y - p.r > H || p.x < -20 || p.x > W + 20) {
+        particles[i] = make(false);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running) requestAnimationFrame(tick);
+  });
+
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+  requestAnimationFrame(tick);
+})();
+</script>
+
+
+<!-- ====== NAV ====== -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-ink-bg/70 border-b hair">
+  <nav class="max-w-[1440px] mx-auto flex items-center justify-between px-6 lg:px-10 h-16">
+    <a href="#top" class="flex items-center gap-3 group" aria-label="Raghuram Vellanki — Home">
+      <span class="relative inline-grid place-items-center w-9 h-9 rounded-md border hair bg-ink-surface overflow-hidden">
+        <span class="font-mono text-[13px] tracking-[0.08em] text-paper group-hover:text-signal transition-colors">RV</span>
+        <span class="absolute inset-0 rounded-md ring-1 ring-signal/0 group-hover:ring-signal/60 transition-all"></span>
+      </span>
+      <span class="hidden sm:flex flex-col leading-none">
+        <span class="font-mono text-[10px] tracking-label text-ink-dim uppercase">Portfolio / 2026</span>
+        <span class="text-[13px] mt-1 tracking-tighter2">Raghuram Vellanki</span>
+      </span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-mono text-[12px] tracking-[0.12em] uppercase">
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="nav-link" href="#experience">Experience</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-primary !py-2 !px-4 !text-[11px]">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-black/70"></span>
+      Get in touch
+    </a>
+  </nav>
+</header>
+
+<main id="top" class="pt-16">
+
+<!-- ====== HERO ====== -->
+<section class="relative overflow-hidden grain hero-glow">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10 pt-24 lg:pt-28 pb-24 lg:pb-32 relative">
+    <div class="flex items-center gap-3 mb-8">
+      <span class="dot"></span>
+      <span class="label">Available / APM · PM · Product Owner</span>
+      <span class="hidden sm:block dashed w-24"></span>
+      <span class="hidden sm:inline label">Hyderabad · IN</span>
+    </div>
+
+    <h1 class="display-xl font-display text-paper">
+      Raghuram<br/>
+      <span class="relative inline-block">
+        Vellanki
+        <span aria-hidden="true" class="absolute -right-5 top-3 hidden md:inline-block w-2 h-2 rounded-full bg-signal shadow-[0_0_24px_6px_rgba(255,61,0,0.5)]"></span>
+      </span>
+    </h1>
+
+    <div class="mt-8 grid lg:grid-cols-12 gap-8 lg:gap-16">
+      <div class="lg:col-span-7 max-w-[58ch]">
+        <p class="display-md text-ink-text">
+          Product Manager building <span class="text-signal">0-to-1</span> AI-augmented products — from research and PRDs to sprint execution and UAT.
+        </p>
+        <p class="mt-6 body-rich">
+          I care about the work under the work: trust gaps that quietly push users away, clunky flows that steal hours, and revenue leaks hiding in plain sight. I dig until I find them — then ship something that fixes them.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-3">
+          <a href="#work" class="btn btn-primary">View my work →</a>
+          <a href="brand_assets/raghuram_vellanki_resume_v3.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Read resume</a>
+          <a href="#contact" class="btn btn-ghost">Contact</a>
+        </div>
+      </div>
+
+      <!-- Why Me card -->
+      <aside class="lg:col-span-5">
+        <div class="card p-7 lg:p-8 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-5">
+            <span class="label-signal">// Why me</span>
+            <span class="label">F-001</span>
+          </div>
+          <ul class="space-y-4 body-rich text-[15px]">
+            <li class="flex gap-3"><span class="tag mt-[6px]">01</span> I don't have a perfect resume. I have 5 years of curiosity that keeps me up at night.</li>
+            <li class="flex gap-3"><span class="tag mt-[6px]">02</span> I ask, I test, I watch, I ship. Then I iterate until the data says it's right.</li>
+            <li class="flex gap-3"><span class="tag mt-[6px]">03</span> I treat users, product, and team like a builder — not a checkbox filler.</li>
+          </ul>
+          <div class="mt-7 pt-5 border-t hair flex items-center justify-between">
+            <span class="label">If you're building something real</span>
+            <span class="text-signal font-mono text-[12px] tracking-[0.1em]">I'm already in.</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Marquee ticker -->
+    <div class="mt-20 lg:mt-24 border-y hair py-5 overflow-hidden">
+      <div class="marquee-track flex gap-14 whitespace-nowrap font-mono text-[12px] tracking-[0.2em] uppercase text-ink-dim">
+        <span>· Product Owner @ Auzmor</span>
+        <span class="text-signal">· K12 SaaS LMS</span>
+        <span>· AI PM @ CoaxCraft</span>
+        <span>· NASSCOM Deep Tech</span>
+        <span>· INVEST · Gherkin · RICE · CIRCLES · AARRR · Kano · MoSCoW · OKRs · SCQA</span>
+        <span>· Confluence · Jira · Figma · NotebookLM · Claude</span>
+        <!-- duplicate for seamless loop -->
+        <span>· Product Owner @ Auzmor</span>
+        <span class="text-signal">· K12 SaaS LMS</span>
+        <span>· AI PM @ CoaxCraft</span>
+        <span>· NASSCOM Deep Tech</span>
+        <span>· INVEST · Gherkin · RICE · CIRCLES · AARRR · Kano · MoSCoW · OKRs · SCQA</span>
+        <span>· Confluence · Jira · Figma · NotebookLM · Claude</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ABOUT ====== -->
+<section id="about" class="relative border-t hair">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+      <div>
+        <div class="label mb-5">// 01 — About</div>
+        <h2 class="display-lg font-display text-paper">Building products <br/>that make people's lives easier.</h2>
+      </div>
+      <p class="max-w-md body-rich">
+        I'm someone who loves figuring things out — especially when it comes to making products work better for the people using them.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6">
+      <!-- Left big card -->
+      <div class="lg:col-span-7 card p-8 lg:p-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="label-signal">// Approach</span>
+          <span class="dashed flex-1"></span>
+        </div>
+        <p class="body-rich">
+          Over the years I've worked on projects across fintech, SaaS, eCommerce, and AI platforms. The industry changes, but the approach stays the same:
+        </p>
+        <ul class="mt-6 space-y-3 body-rich">
+          <li class="flex gap-4"><span class="mono-num text-signal">01 /</span> Listen to people's real problems.</li>
+          <li class="flex gap-4"><span class="mono-num text-signal">02 /</span> Find the actual cause, not just the symptoms.</li>
+          <li class="flex gap-4"><span class="mono-num text-signal">03 /</span> Build something that solves it in a simple, lasting way.</li>
+        </ul>
+        <p class="mt-6 body-rich">
+          Product management isn't about launching "features" — it's about creating things that make people's lives easier, businesses more effective, and teams proud of what they've built.
+        </p>
+      </div>
+
+      <!-- Right pillar cards -->
+      <div class="lg:col-span-5 grid sm:grid-cols-2 gap-4">
+        <div class="card p-6">
+          <div class="w-10 h-10 rounded-md border hair grid place-items-center mb-5 bg-ink-surface">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <h3 class="text-[17px] tracking-tighter2 mb-1">Strategic thinking</h3>
+          <p class="text-[13px] text-ink-dim leading-relaxed">From user research to roadmap execution.</p>
+        </div>
+        <div class="card p-6">
+          <div class="w-10 h-10 rounded-md border hair grid place-items-center mb-5 bg-ink-surface">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></svg>
+          </div>
+          <h3 class="text-[17px] tracking-tighter2 mb-1">Technical understanding</h3>
+          <p class="text-[13px] text-ink-dim leading-relaxed">Bridge between design and engineering.</p>
+        </div>
+        <div class="card p-6">
+          <div class="w-10 h-10 rounded-md border hair grid place-items-center mb-5 bg-ink-surface">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="7" r="2"/><path d="M15 20c0-2 2-3.5 4-3.5"/></svg>
+          </div>
+          <h3 class="text-[17px] tracking-tighter2 mb-1">User-centric</h3>
+          <p class="text-[13px] text-ink-dim leading-relaxed">Real user research across multiple verticals.</p>
+        </div>
+        <div class="card p-6">
+          <div class="w-10 h-10 rounded-md border hair grid place-items-center mb-5 bg-ink-surface">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l4 4 12-12"/><path d="M4 20h16"/></svg>
+          </div>
+          <h3 class="text-[17px] tracking-tighter2 mb-1">Execution focus</h3>
+          <p class="text-[13px] text-ink-dim leading-relaxed">MVPs that validate and scale.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Second about row -->
+    <div class="mt-10 grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-5 card p-8">
+        <div class="label-signal mb-4">// Problems I like to solve</div>
+        <ul class="space-y-5 body-rich">
+          <li><span class="text-signal">Trust issues in products</span> — quietly pushing users away and rebuilding their confidence.</li>
+          <li><span class="text-signal">Slow, clunky workflows</span> — making them faster, cleaner, less stressful.</li>
+          <li><span class="text-signal">Missed revenue</span> — spotting leaks and designing systems that plug them.</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7 card p-8">
+        <div class="label-signal mb-4">// How I work</div>
+        <ol class="grid sm:grid-cols-2 gap-x-8 gap-y-5 body-rich">
+          <li class="flex gap-3"><span class="mono-num text-ink-ghost">01</span><span><span class="text-paper">Discover</span><br/><span class="text-ink-dim text-[13px]">Talk to users, dive into data, learn how things actually work.</span></span></li>
+          <li class="flex gap-3"><span class="mono-num text-ink-ghost">02</span><span><span class="text-paper">Design</span><br/><span class="text-ink-dim text-[13px]">Solutions that feel intuitive and are easy to maintain.</span></span></li>
+          <li class="flex gap-3"><span class="mono-num text-ink-ghost">03</span><span><span class="text-paper">Deliver</span><br/><span class="text-ink-dim text-[13px]">Work closely with designers, engineers, stakeholders to make it real.</span></span></li>
+          <li class="flex gap-3"><span class="mono-num text-ink-ghost">04</span><span><span class="text-paper">Improve</span><br/><span class="text-ink-dim text-[13px]">Keep an eye on what's working and what's not, then iterate.</span></span></li>
+        </ol>
+      </div>
+
+      <div class="lg:col-span-12 card p-8 lg:p-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4">
+            <div class="label mb-4">// Why people like working with me</div>
+            <h3 class="display-md font-display text-paper">Curious. Balanced. Honest about outcomes.</h3>
+          </div>
+          <div class="lg:col-span-8 grid sm:grid-cols-2 gap-x-8 gap-y-4 body-rich">
+            <p><span class="text-signal mono-num">01 — </span>Curious by nature. I ask the questions others skip.</p>
+            <p><span class="text-signal mono-num">02 — </span>Balance the human side and the business side.</p>
+            <p><span class="text-signal mono-num">03 — </span>Adapt fast — new industry, new product, new tools.</p>
+            <p><span class="text-signal mono-num">04 — </span>Follow through. If I say it ships, it ships.</p>
+            <p class="sm:col-span-2"><span class="text-signal mono-num">05 — </span>Own outcomes — win or learning, either way.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FEATURED WORK ====== -->
+<section id="work" class="relative border-t hair">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+      <div>
+        <div class="label mb-5">// 02 — Featured Work</div>
+        <h2 class="display-lg font-display text-paper">Real products, <br/> real impact.</h2>
+      </div>
+      <p class="max-w-md body-rich">
+        Six case studies — from pharma reform to Gen-Z banking trust to edtech engagement. Same playbook: listen, scope, ship, measure.
+      </p>
+    </div>
+
+    <div class="space-y-6 lg:space-y-8">
+
+      <!-- CASE 1: Dr Reddy's -->
+      <article class="card overflow-hidden">
+        <div class="grid lg:grid-cols-12 gap-0">
+          <div class="lg:col-span-5 cs-visual cs-reddy min-h-[340px] lg:min-h-full relative grain">
+            <div class="absolute top-5 left-5 flex items-center gap-2">
+              <span class="label" style="color:rgba(255,255,255,0.75)">// Case 01</span>
+            </div>
+            <div class="absolute top-5 right-5 label" style="color:rgba(255,255,255,0.55)">Pharma</div>
+            <div class="watermark">Dr. Reddy's<br/><span style="font-size:0.42em;letter-spacing:0.18em;text-transform:uppercase;font-family:'Space Mono',monospace;color:rgba(255,255,255,0.55);margin-top:12px;display:inline-block">Project Polaris</span></div>
+          </div>
+          <div class="lg:col-span-7 p-8 lg:p-10">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="chip">Product Manager</span>
+              <span class="chip">Quality & Commercial</span>
+            </div>
+            <h3 class="display-md font-display text-paper">Project Polaris — Restoring Quality, Defending Value in Global Pharma</h3>
+            <p class="mt-4 body-rich text-[15px]">Despite strong FY24 results (13.5% revenue growth, 23.8% net profit growth), Dr. Reddy's faced a dual crisis — aggressive U.S. generics price erosion and repeated FDA quality violations. Without intervention, its biologics ambitions risked derailment.</p>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// What I did</div>
+              <ul class="space-y-2 body-rich text-[14px]">
+                <li>· Detailed SWOT and problem diagnosis on U.S. market pricing trends and FDA enforcement patterns.</li>
+                <li>· Applied CIRCLES to map pain points and RICE to prioritize sub-projects across Quality & Commercial.</li>
+                <li>· Designed 6 sub-projects under two strategic pillars: CAPA redesign, Infrastructure Remediation, LCM Centre of Excellence, VAM Program, Biosimilar De-Risking.</li>
+              </ul>
+            </div>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// Impact</div>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="metric"><div class="mono-num text-signal text-[22px]">&gt;60%</div><div class="text-[12px] text-ink-dim mt-1">targeted FDA observation reduction</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">+15%</div><div class="text-[12px] text-ink-dim mt-1">incremental revenue from VAM in 3 yrs</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">6</div><div class="text-[12px] text-ink-dim mt-1">strategic sub-projects scoped</div></div>
+              </div>
+            </div>
+            <div class="mt-7"><a href="#" class="pill-link">↗ View this project</a></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 2: Healthians -->
+      <article class="card overflow-hidden">
+        <div class="grid lg:grid-cols-12 gap-0">
+          <div class="lg:col-span-7 p-8 lg:p-10 order-2 lg:order-1">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="chip">Product Manager</span>
+              <span class="chip">Diagnostics</span>
+            </div>
+            <h3 class="display-md font-display text-paper">Healthians — Rebuilding Trust in Home Diagnostics</h3>
+            <p class="mt-4 body-rich text-[15px]">Despite offering affordable home testing, Healthians struggled with trust issues due to inaccurate reports, poor sample handling, and fragmented third-party lab operations.</p>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// What I did</div>
+              <ul class="space-y-2 body-rich text-[14px]">
+                <li>· Conducted qualitative research across app reviews and support logs.</li>
+                <li>· Applied RICE framework to prioritize system-level failures.</li>
+                <li>· Designed Smart Phlebotomy App, QR-coded sample tracking, IoT-enabled cold chain.</li>
+                <li>· Introduced a Transparent Lab Journey UI with pathologist verification.</li>
+              </ul>
+            </div>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// Impact</div>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="metric"><div class="mono-num text-signal text-[22px]">-80%</div><div class="text-[12px] text-ink-dim mt-1">report-related complaints</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">-50%</div><div class="text-[12px] text-ink-dim mt-1">sample rejection rates</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">N★</div><div class="text-[12px] text-ink-dim mt-1">Repeat Customer Rate as North Star</div></div>
+              </div>
+            </div>
+            <div class="mt-7"><a href="#" class="pill-link">↗ View this project</a></div>
+          </div>
+          <div class="lg:col-span-5 cs-visual cs-healthians min-h-[340px] lg:min-h-full relative grain order-1 lg:order-2">
+            <div class="absolute top-5 left-5 flex items-center gap-2">
+              <span class="label" style="color:rgba(255,255,255,0.75)">// Case 02</span>
+            </div>
+            <div class="absolute top-5 right-5 label" style="color:rgba(255,255,255,0.55)">Diagnostics</div>
+            <div class="watermark">Healthians<br/><span style="font-size:0.42em;letter-spacing:0.18em;text-transform:uppercase;font-family:'Space Mono',monospace;color:rgba(255,255,255,0.55);margin-top:12px;display:inline-block">Rebuilding Trust</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 3: Jupiter -->
+      <article class="card overflow-hidden">
+        <div class="grid lg:grid-cols-12 gap-0">
+          <div class="lg:col-span-5 cs-visual cs-jupiter min-h-[340px] lg:min-h-full relative grain">
+            <div class="absolute top-5 left-5 flex items-center gap-2">
+              <span class="label" style="color:rgba(255,255,255,0.75)">// Case 03</span>
+            </div>
+            <div class="absolute top-5 right-5 label" style="color:rgba(255,255,255,0.55)">Fintech</div>
+            <div class="watermark">Jupiter Money<br/><span style="font-size:0.42em;letter-spacing:0.18em;text-transform:uppercase;font-family:'Space Mono',monospace;color:rgba(255,255,255,0.55);margin-top:12px;display:inline-block">Gen Z Trust Fix</span></div>
+          </div>
+          <div class="lg:col-span-7 p-8 lg:p-10">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="chip">Product Manager</span>
+              <span class="chip">Neobank</span>
+            </div>
+            <h3 class="display-md font-display text-paper">Jupiter Money — Rebuilding Trust in Gen-Z Banking</h3>
+            <p class="mt-4 body-rich text-[15px]">Despite its promise of simple, zero-fee banking, Jupiter users faced hidden charges, unreliable balance syncs, and confusing UI — eroding trust among its core Gen-Z and millennial base.</p>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// What I did</div>
+              <ul class="space-y-2 body-rich text-[14px]">
+                <li>· Conducted research across Google Play, Reddit, and Jupiter's forums.</li>
+                <li>· Used CIRCLES &amp; RICE frameworks to prioritize pain points.</li>
+                <li>· Designed 3 core features: Real-Time Sync, Fee Calculator, Your Plan Dashboard.</li>
+                <li>· Proposed transparency-led GTM strategy and a 3-quarter roadmap.</li>
+              </ul>
+            </div>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// Impact</div>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="metric"><div class="mono-num text-signal text-[22px]">+32%</div><div class="text-[12px] text-ink-dim mt-1">user clarity improvement</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">-90%</div><div class="text-[12px] text-ink-dim mt-1">support tickets</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">WTU</div><div class="text-[12px] text-ink-dim mt-1">Weekly Transacting Users defined</div></div>
+              </div>
+            </div>
+            <div class="mt-7"><a href="#" class="pill-link">↗ View this project</a></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 4: Testbook -->
+      <article class="card overflow-hidden">
+        <div class="grid lg:grid-cols-12 gap-0">
+          <div class="lg:col-span-7 p-8 lg:p-10 order-2 lg:order-1">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="chip">Product Manager</span>
+              <span class="chip">EdTech</span>
+            </div>
+            <h3 class="display-md font-display text-paper">Testbook — Transforming Content Chaos into Personalized Learning</h3>
+            <p class="mt-4 body-rich text-[15px]">With 60M+ learners, Testbook had high acquisition but low engagement. Students felt overwhelmed by the content and lacked structured guidance.</p>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// What I did</div>
+              <ul class="space-y-2 body-rich text-[14px]">
+                <li>· Analyzed student reviews, completion data, and funnel drop-offs.</li>
+                <li>· Used RICE &amp; engagement frameworks to realign product goals.</li>
+                <li>· Designed Study Plan Generator, Microlearning Challenges, Analytics Dashboard.</li>
+                <li>· Proposed 3-quarter roadmap focused on retention, gamification, outcomes.</li>
+              </ul>
+            </div>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// Impact</div>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="metric"><div class="mono-num text-signal text-[22px]">+25%</div><div class="text-[12px] text-ink-dim mt-1">DAU/MAU engagement ratio</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">-50%</div><div class="text-[12px] text-ink-dim mt-1">UI-related negative reviews</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">+15%</div><div class="text-[12px] text-ink-dim mt-1">avg. diagnostic-to-final score</div></div>
+              </div>
+            </div>
+            <div class="mt-7"><a href="#" class="pill-link">↗ View this project</a></div>
+          </div>
+          <div class="lg:col-span-5 cs-visual cs-testbook min-h-[340px] lg:min-h-full relative grain order-1 lg:order-2">
+            <div class="absolute top-5 left-5 flex items-center gap-2">
+              <span class="label" style="color:rgba(255,255,255,0.75)">// Case 04</span>
+            </div>
+            <div class="absolute top-5 right-5 label" style="color:rgba(255,255,255,0.55)">EdTech</div>
+            <div class="watermark">Testbook<br/><span style="font-size:0.42em;letter-spacing:0.18em;text-transform:uppercase;font-family:'Space Mono',monospace;color:rgba(255,255,255,0.55);margin-top:12px;display:inline-block">Content → Learning</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 5: OYO -->
+      <article class="card overflow-hidden">
+        <div class="grid lg:grid-cols-12 gap-0">
+          <div class="lg:col-span-5 cs-visual cs-oyo min-h-[340px] lg:min-h-full relative grain">
+            <div class="absolute top-5 left-5 flex items-center gap-2">
+              <span class="label" style="color:rgba(255,255,255,0.75)">// Case 05</span>
+            </div>
+            <div class="absolute top-5 right-5 label" style="color:rgba(255,255,255,0.55)">Hospitality</div>
+            <div class="watermark">OYO<br/><span style="font-size:0.42em;letter-spacing:0.18em;text-transform:uppercase;font-family:'Space Mono',monospace;color:rgba(255,255,255,0.55);margin-top:12px;display:inline-block">Project Harmony</span></div>
+          </div>
+          <div class="lg:col-span-7 p-8 lg:p-10">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="chip">Product Manager</span>
+              <span class="chip">Hospitality</span>
+            </div>
+            <h3 class="display-md font-display text-paper">Project Harmony — Closing the Guest &amp; Partner Trust Gap</h3>
+            <p class="mt-4 body-rich text-[15px]">OYO suffered from a widening trust deficit — inconsistent guest experiences, partner dissatisfaction, and poor process visibility — costing an estimated ₹1.9B in lost revenue and high churn.</p>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// What I did</div>
+              <ul class="space-y-2 body-rich text-[14px]">
+                <li>· Mapped end-to-end guest and partner journeys to identify 'moments of truth' and root frictions.</li>
+                <li>· Used CIRCLES, MoSCoW, and RICE to prioritize 8 features across guest-facing and partner-facing flows.</li>
+                <li>· Guest solutions: Trust-Verified Search, Transport Assistance, Contactless Check-in, Feedback &amp; Complaint Flow.</li>
+                <li>· Partner solutions: Financial Dashboard, Quality Audit Tool, Dispute Resolution System, Executive Dashboard.</li>
+              </ul>
+            </div>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// Impact</div>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="metric"><div class="mono-num text-signal text-[22px]">+85%</div><div class="text-[12px] text-ink-dim mt-1">projected engagement lift</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">-30%</div><div class="text-[12px] text-ink-dim mt-1">payout query resolution time</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">8</div><div class="text-[12px] text-ink-dim mt-1">features scoped &amp; prioritized</div></div>
+              </div>
+            </div>
+            <div class="mt-7"><a href="#" class="pill-link">↗ View this project</a></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 6: Krishi Raksha -->
+      <article class="card overflow-hidden">
+        <div class="grid lg:grid-cols-12 gap-0">
+          <div class="lg:col-span-7 p-8 lg:p-10 order-2 lg:order-1">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="chip">Product Lead</span>
+              <span class="chip">DeepTech · IoT</span>
+            </div>
+            <h3 class="display-md font-display text-paper">Krishi Raksha — IoT &amp; DL for Farmers</h3>
+            <p class="mt-4 body-rich text-[15px]">Built a deep-learning + laser-based IoT system for real-time pest detection and neutralization — a crop-protection product developed inside NASSCOM's Deep Tech Program.</p>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// What I did</div>
+              <ul class="space-y-2 body-rich text-[14px]">
+                <li>· Built the pest-detection + laser-response system from scoping to working prototype.</li>
+                <li>· Field-validated with 20+ farmers — PMF interviews, iteration, core-feature selection.</li>
+                <li>· Led a 5-member cross-functional team; drafted PRDs, user flows, and GTM strategy.</li>
+              </ul>
+            </div>
+            <div class="mt-7">
+              <div class="label-signal mb-3">// Impact</div>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="metric"><div class="mono-num text-signal text-[22px]">Top 5</div><div class="text-[12px] text-ink-dim mt-1">VIT-AP Pitchathon (150+ teams)</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">Cohort 5</div><div class="text-[12px] text-ink-dim mt-1">NASSCOM Deep Tech Program</div></div>
+                <div class="metric"><div class="mono-num text-signal text-[22px]">20+</div><div class="text-[12px] text-ink-dim mt-1">farmers validated the solution</div></div>
+              </div>
+            </div>
+            <div class="mt-7"><a href="#" class="pill-link">↗ View this project</a></div>
+          </div>
+          <div class="lg:col-span-5 cs-visual cs-krishi min-h-[340px] lg:min-h-full relative grain order-1 lg:order-2">
+            <div class="absolute top-5 left-5 flex items-center gap-2">
+              <span class="label" style="color:rgba(255,255,255,0.75)">// Case 06</span>
+            </div>
+            <div class="absolute top-5 right-5 label" style="color:rgba(255,255,255,0.55)">DeepTech</div>
+            <div class="watermark">Krishi Raksha<br/><span style="font-size:0.42em;letter-spacing:0.18em;text-transform:uppercase;font-family:'Space Mono',monospace;color:rgba(255,255,255,0.55);margin-top:12px;display:inline-block">IoT for Farmers</span></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====== EXPERIENCE ====== -->
+<section id="experience" class="relative border-t hair">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+      <div>
+        <div class="label mb-5">// 03 — Experience</div>
+        <h2 class="display-lg font-display text-paper">Current & prior<br/>product work.</h2>
+      </div>
+      <p class="max-w-md body-rich">Three roles across a K12 SaaS LMS, an AI product lab, and a NASSCOM-backed deep-tech startup.</p>
+    </div>
+
+    <ol class="space-y-4">
+      <li class="card p-7 lg:p-8 grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-3">
+          <div class="label-signal">Oct 2025 — Present</div>
+          <div class="mt-2 text-paper text-[19px] tracking-tighter2">Auzmor</div>
+          <div class="text-ink-dim text-[13px] mt-1">Product Owner (Intern) · K12 LMS</div>
+        </div>
+        <div class="lg:col-span-9">
+          <p class="body-rich text-[14.5px]">
+            Driving 0-to-1 development of a K12 SaaS LMS. Led domain research and competitive benchmarking across Canvas, Brightspace, and Schoology. Authored modular, dev-ready PRDs in Confluence (User Management, LTI 1.3 Integrations, Course Content). Wrote INVEST-compliant user stories with Gherkin acceptance criteria for Sprints 2 and 4. Ran story-by-story design reviews in Figma, structured design + dev handovers, and UAT with bug triage through resolution.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="chip">Confluence</span><span class="chip">Jira</span><span class="chip">Figma</span><span class="chip">Gherkin</span><span class="chip">INVEST</span><span class="chip">LTI 1.3</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="card p-7 lg:p-8 grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-3">
+          <div class="label-signal">Aug 2025 — Oct 2025</div>
+          <div class="mt-2 text-paper text-[19px] tracking-tighter2">CoaxCraft</div>
+          <div class="text-ink-dim text-[13px] mt-1">AI Product Manager (Intern)</div>
+        </div>
+        <div class="lg:col-span-9">
+          <p class="body-rich text-[14.5px]">
+            Led market and user research to inform product strategy and roadmaps. Planned epics, sprints, and INVEST-compliant user stories. Drafted and refined PRDs for cross-functional delivery. Supported UAT with feedback loops. Defined KPIs, success metrics, and a data strategy for evaluation and iteration.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="chip">KPIs</span><span class="chip">PRDs</span><span class="chip">UAT</span><span class="chip">Prototyping</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="card p-7 lg:p-8 grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-3">
+          <div class="label-signal">Mar 2023 — Apr 2024</div>
+          <div class="mt-2 text-paper text-[19px] tracking-tighter2">Krishi Raksha</div>
+          <div class="text-ink-dim text-[13px] mt-1">Product Lead · NASSCOM Deep Tech</div>
+        </div>
+        <div class="lg:col-span-9">
+          <p class="body-rich text-[14.5px]">
+            Built a DL + laser-based IoT system for real-time pest detection &amp; neutralization. Led MVP scoping and system architecture. Conducted field research with 20+ farmers to validate PMF. Led a 5-member cross-functional team from concept to MVP — PRDs, user flows, GTM.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="chip">MVP</span><span class="chip">IoT</span><span class="chip">Deep Learning</span><span class="chip">GTM</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ====== SKILLS ====== -->
+<section id="skills" class="relative border-t hair">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+      <div>
+        <div class="label mb-5">// 04 — Skills & Toolkit</div>
+        <h2 class="display-lg font-display text-paper">Not just tools —<br/>what I do with them.</h2>
+      </div>
+      <p class="max-w-md body-rich">Frameworks, methods, and systems I reach for on a weekly basis.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-6 card p-7">
+        <div class="label-signal mb-4">// Product Management</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip">PRD Writing</span>
+          <span class="chip">User Story Writing</span>
+          <span class="chip">MVP Scoping</span>
+          <span class="chip">Product Roadmapping</span>
+          <span class="chip">Sprint Planning</span>
+          <span class="chip">Backlog Management</span>
+          <span class="chip">Product Lifecycle</span>
+          <span class="chip">Go-to-Market</span>
+          <span class="chip">A/B Testing</span>
+          <span class="chip">Stakeholder Alignment</span>
+          <span class="chip">Cross-Functional Leadership</span>
+        </div>
+      </div>
+      <div class="lg:col-span-6 card p-7">
+        <div class="label-signal mb-4">// Frameworks</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip">RICE</span><span class="chip">CIRCLES</span><span class="chip">AARRR</span><span class="chip">Kano</span><span class="chip">MoSCoW</span><span class="chip">OKRs</span><span class="chip">INVEST</span><span class="chip">SCQA</span>
+        </div>
+      </div>
+      <div class="lg:col-span-6 card p-7">
+        <div class="label-signal mb-4">// AI-Augmented PM</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip">NotebookLM</span><span class="chip">Google AI Mode</span><span class="chip">Claude</span><span class="chip">Figma Make</span><span class="chip">Prompt Engineering</span><span class="chip">AI-assisted Research Synthesis</span><span class="chip">Gherkin + AI Testing Pipelines</span>
+        </div>
+      </div>
+      <div class="lg:col-span-6 card p-7">
+        <div class="label-signal mb-4">// UX & Research</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip">User Interviews</span><span class="chip">Persona Development</span><span class="chip">Journey Mapping</span><span class="chip">Wireframing</span><span class="chip">Usability Testing</span><span class="chip">Competitive Analysis</span><span class="chip">Sentiment Analysis</span><span class="chip">Feedback Loops</span>
+        </div>
+      </div>
+      <div class="lg:col-span-7 card p-7">
+        <div class="label-signal mb-4">// Analytics</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip">SQL</span><span class="chip">Excel (Advanced)</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Google Analytics</span><span class="chip">Funnel &amp; Cohort Analysis</span><span class="chip">Data-Driven Decision Making</span>
+        </div>
+      </div>
+      <div class="lg:col-span-5 card p-7">
+        <div class="label-signal mb-4">// Tools & Tech</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip">Confluence</span><span class="chip">Jira</span><span class="chip">Figma</span><span class="chip">Notion</span><span class="chip">Firebase</span><span class="chip">Supabase</span><span class="chip">GitHub</span><span class="chip">Slack</span><span class="chip">Miro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== EDUCATION · CERTS · LEADERSHIP ====== -->
+<section class="relative border-t hair">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="grid lg:grid-cols-12 gap-6">
+
+      <div class="lg:col-span-5 card p-8">
+        <div class="label mb-5">// 05 — Education</div>
+        <h3 class="display-md font-display text-paper">B.Tech · Bioinformatics</h3>
+        <div class="mt-2 text-ink-dim">Vignan University, 2021–2025</div>
+        <div class="mt-6 grid grid-cols-2 gap-4">
+          <div class="metric">
+            <div class="label">CGPA</div>
+            <div class="mono-num text-paper text-[22px] mt-1">8.49<span class="text-ink-dim text-[14px]">/10</span></div>
+          </div>
+          <div class="metric">
+            <div class="label">Minors</div>
+            <div class="text-paper text-[13px] mt-1">Entrepreneurship · IPR</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 card p-8">
+        <div class="label mb-5">// 06 — Certifications</div>
+        <ul class="space-y-3 body-rich text-[14px]">
+          <li class="flex justify-between gap-4 items-baseline border-b hair pb-3">
+            <span class="text-paper">Digital Product Management</span>
+            <span class="tag">upGrad</span>
+          </li>
+          <li class="flex justify-between gap-4 items-baseline border-b hair pb-3">
+            <span class="text-paper">Digital Product Management</span>
+            <span class="tag">UVA Darden</span>
+          </li>
+          <li class="flex justify-between gap-4 items-baseline border-b hair pb-3">
+            <span class="text-paper">Data Analytics</span>
+            <span class="tag">Cisco · Deloitte</span>
+          </li>
+          <li class="flex justify-between gap-4 items-baseline">
+            <span class="text-paper">GenAI for Analytics</span>
+            <span class="tag">Tata iQ</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3 card p-8">
+        <div class="label mb-5">// 07 — Leadership</div>
+        <ul class="space-y-3 body-rich text-[14px]">
+          <li>· Startup Mahakumbh 2025 Delegate</li>
+          <li>· Top 5 Finalist — VIT-AP Pitchathon (150+ teams)</li>
+          <li>· NASSCOM Foundation Cohort 5 — Deep Tech</li>
+          <li>· Vignan Technology Business Incubator</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section id="contact" class="relative border-t hair overflow-hidden">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-24 lg:py-32 relative">
+    <div class="absolute inset-0 pointer-events-none hero-glow opacity-60"></div>
+    <div class="relative">
+      <div class="label mb-5">// 08 — Contact</div>
+      <h2 class="display-xl font-display text-paper max-w-[14ch]">Building<br/>something real?</h2>
+      <p class="mt-6 body-rich max-w-xl">If you're a founder, hiring manager, or someone who cares about the craft — I'd love to talk. I reply to everything within 48 hours.</p>
+
+      <div class="mt-10 grid lg:grid-cols-12 gap-5">
+        <a href="mailto:ramvellanki72@gmail.com" class="lg:col-span-6 card p-7 group flex items-center justify-between">
+          <div>
+            <div class="label mb-2">// Email</div>
+            <div class="text-paper text-[20px] tracking-tighter2">ramvellanki72@gmail.com</div>
+          </div>
+          <span class="text-signal text-2xl group-hover:translate-x-1 transition-transform">↗</span>
+        </a>
+        <a href="tel:+916281957658" class="lg:col-span-3 card p-7 group flex items-center justify-between">
+          <div>
+            <div class="label mb-2">// Phone</div>
+            <div class="text-paper text-[15px] mono-num">+91 62819 57658</div>
+          </div>
+          <span class="text-signal text-2xl group-hover:translate-x-1 transition-transform">↗</span>
+        </a>
+        <a href="https://linkedin.com/in/raghu-ram-vellanki-95134b248" target="_blank" rel="noopener" class="lg:col-span-3 card p-7 group flex items-center justify-between">
+          <div>
+            <div class="label mb-2">// LinkedIn</div>
+            <div class="text-paper text-[15px]">raghu-ram-vellanki</div>
+          </div>
+          <span class="text-signal text-2xl group-hover:translate-x-1 transition-transform">↗</span>
+        </a>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="mailto:ramvellanki72@gmail.com" class="btn btn-primary">Say hello →</a>
+        <a href="brand_assets/raghuram_vellanki_resume_v3.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Open resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ====== FOOTER ====== -->
+<footer class="border-t hair">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-10 grid md:grid-cols-3 gap-6 items-center">
+    <div class="flex items-center gap-3">
+      <span class="inline-grid place-items-center w-8 h-8 rounded-md border hair bg-ink-surface font-mono text-[11px] tracking-[0.08em]">RV</span>
+      <div>
+        <div class="text-[13px] tracking-tighter2">Raghuram Vellanki</div>
+        <div class="label">Product Manager · Hyderabad</div>
+      </div>
+    </div>
+    <div class="text-center label">© 2026 — Built with care, not templates.</div>
+    <div class="flex md:justify-end items-center gap-5 font-mono text-[11px] tracking-[0.18em] uppercase text-ink-dim">
+      <a class="nav-link" href="#top">Top</a>
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
